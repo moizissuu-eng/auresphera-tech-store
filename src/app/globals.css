@@ -2,26 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #000000;
+    --foreground: #ffffff;
+    --gold: #D4AF37;
+    --gold-muted: rgba(212, 175, 55, 0.4);
+    --border-color: rgba(255, 255, 255, 0.05);
+    --lux-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-family: var(--font-inter), sans-serif;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .plus-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.04) 1.5px, transparent 0);
+    background-size: 80px 80px;
+  }
+
+  .lusion-border {
+    @apply border border-white/5;
+  }
+
+  .glassmorphism {
+    @apply bg-black/40 backdrop-blur-3xl border-b border-white/5;
+  }
+
+  .glassmorphism-card {
+    @apply bg-[#050505] border border-white/5 rounded-[40px] hover:border-[#D4AF37]/30 transition-all duration-1000 ease-out;
+  }
+
+  .glassmorphism-card:hover {
+    box-shadow: var(--lux-shadow);
+    transform: translateY(-8px) scale(1.01);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40;
+  }
+
+  .heading-massive {
+    @apply text-7xl md:text-[14rem] font-bold tracking-[-0.05em] leading-[0.85] uppercase;
+    font-family: var(--font-outfit), sans-serif;
+  }
+
+  .heading-large {
+    @apply text-5xl md:text-9xl font-bold tracking-[-0.04em] leading-none uppercase;
+    font-family: var(--font-outfit), sans-serif;
+  }
+
+  .text-premium {
+    @apply text-gray-500 font-bold text-xs leading-relaxed uppercase tracking-[0.4em];
+  }
+
+  .btn-luxury {
+    @apply px-14 py-8 bg-white text-black rounded-full font-black text-[11px] uppercase tracking-[0.5em] hover:bg-gold transition-all duration-1000 active:scale-95;
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  .btn-pill {
+    @apply px-8 py-3 bg-white/5 text-white border border-white/10 rounded-full font-bold text-[9px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-700;
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .bg-gold {
+    background-color: var(--gold);
+  }
+
+  .border-gold {
+    border-color: var(--gold);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
